@@ -1,0 +1,26 @@
+# FastAPI and server
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Database
+sqlalchemy
+psycopg2-binary
+alembic
+
+# Task queue
+celery
+redis
+
+# LLM integration
+openai
+instructor
+
+# Chemistry library
+rdkit
+
+# Utilities
+python-dotenv
+python-multipart
+

@@ -1,0 +1,21 @@
+from celery import Celery
+from app.core.config import settings
+
+celery_app = Celery(
+    "molecule_design",
+    broker=settings.celery_broker_url,
+    backend=settings.celery_result_backend,
+    include=["app.worker.tasks"]
+)
+
+celery_app.conf.update(
+    task_serializer="json",
+    accept_content=["json"],
+    result_serializer="json",
+    timezone="UTC",
+    enable_utc=True,
+    task_routes={
+        'app.worker.tasks.run_pipeline_task': {'queue': 'pipeline'},
+    },
+)
+
